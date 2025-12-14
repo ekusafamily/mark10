@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalChat</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="./favicon/icon.png" type="image/x-icon">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">💬</span>
+                <h1>LocalChat</h1>
+            </div>
+            <div id="user-info" class="user-info">
+                <span id="current-username">Connecting...</span>
+                <button id="change-username-btn" class="icon-btn" title="Change Username">✎</button>
+            </div>
+        </header>
+
+        <main class="chat-area" id="messages">
+            <!-- Messages will be injected here -->
+            <div class="system-msg">Welcome to LocalChat</div>
+        </main>
+
+        <footer class="input-area">
+            <div class="input-wrapper">
+                <input type="text" name="msg" id="msg" class="msg-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" id="send" class="send-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Username Modal -->
+    <div id="username-modal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome</h2>
+            <p>Please enter your display name to join the chat.</p>
+            <input type="text" id="username-input" placeholder="Your Name" maxlength="20">
+            <button id="save-username-btn">Join Chat</button>
+        </div>
+    </div>
+
+    <script src="./lib/socket.io.js"></script>
+    <script src="./lib/jquery.min.js"></script>
+    <script src="./index.js"></script>
+</body>
+</html>
